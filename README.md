@@ -29,7 +29,9 @@ You need Android Studio Narwhal 3 Feature Drop or later.
      names means a motor is plugged into another port than configured.
    - Push the robot by hand and watch **Pose**: x should grow when it moves forward, y when it moves to its left.
    - Drive! The left stick moves, the right stick turns.
-7. Put the robot on the floor with some room, facing away from you, and start **Auto**: it drives a 60 cm square.
+7. Put the robot on the floor with some room, facing away from you, and INIT **Auto**. Pick the alliance with gamepad
+   1's dpad, then START: it drives a 60 cm square, to the left for red and mirrored to the right for blue. The pick
+   stays for the next run.
 
 ## What's where
 

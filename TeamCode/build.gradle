@@ -37,5 +37,5 @@ dependencies {
     implementation project(':FtcRobotController')
 
     // https://github.com/Beargineers/BearPlatform
-    implementation 'nl.beargineers.platform:ftc:0.2.0'
+    implementation 'nl.beargineers.platform:ftc:0.3.0'
 }
