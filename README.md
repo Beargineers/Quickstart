@@ -32,6 +32,14 @@ You need Android Studio Narwhal 3 Feature Drop or later.
 7. Put the robot on the floor with some room, facing away from you, and INIT **Auto**. Pick the alliance with gamepad
    1's dpad, then START: it drives a 60 cm square, to the left for red and mirrored to the right for blue. The pick
    stays for the next run.
+8. With 2 m of room ahead of the robot and to its right, start **Tune**. Gamepad 1's dpad picks a tuning and A runs
+   it:
+   - `follower: characterize forward`, `strafe` and `turn` measure how your robot drives and suggest the power it
+     needs to start moving. Press X to apply it.
+   - `follower: test moves` shows how quickly and closely the follower moves the robot with those settings.
+
+   Applied settings stay on the robot until the next install. To keep them, run `pullConfig` (see below) and commit
+   [config.properties](TeamCode/src/main/res/raw/config.properties).
 
 ## What's where
 
@@ -40,6 +48,7 @@ You need Android Studio Narwhal 3 Feature Drop or later.
 | [MyRobot.kt](TeamCode/src/main/java/org/firstinspires/ftc/teamcode/MyRobot.kt) | The robot: the parts it is made of |
 | [Driving.kt](TeamCode/src/main/java/org/firstinspires/ftc/teamcode/Driving.kt) | The TeleOp                         |
 | [Auto.kt](TeamCode/src/main/java/org/firstinspires/ftc/teamcode/Auto.kt)       | An autonomous                      |
+| [Tune.kt](TeamCode/src/main/java/org/firstinspires/ftc/teamcode/Tune.kt)       | Measures the robot and suggests settings |
 | [Claw.kt](TeamCode/src/main/java/org/firstinspires/ftc/teamcode/Claw.kt)       | An example part to start your own from; not on the robot until you add it |
 | [res/raw/config.properties](TeamCode/src/main/res/raw/config.properties)       | The robot's settings               |
 
@@ -51,8 +60,8 @@ buttons, motors, servos and sensors, driving to poses, and robot code as plain s
 With the laptop on the robot's WiFi:
 
 - http://192.168.43.1:8080/bear/config shows every setting, with its default, and changes them live: no rebuilding,
-  and they apply right away, even while an opmode runs. They stay until the next install, so download the edited
-  file there and copy it into the project to keep them.
+  and they apply right away, even while an opmode runs. They stay until the next install: `pullConfig` brings them
+  into the project, to keep them.
 - http://192.168.43.1:8080/bear/graphs draws live graphs of what the robot records, like the follower's errors
   while Auto drives, and shows the Driver Station's lines.
 
@@ -61,6 +70,8 @@ under **TeamCode › Tasks › robot**:
 
 - `sendConfig` sends [config.properties](TeamCode/src/main/res/raw/config.properties) to the robot, where it
   applies right away.
+- `pullConfig` writes the robot's config into [config.properties](TeamCode/src/main/res/raw/config.properties):
+  settings changed on the robot, like what Tune applied. It lists each one that changed.
 - `robotCommand --name="..."` starts a command the running opmode offers; without a name, it lists them.
 - `downloadMatchLogs` downloads FIRST's match logs into `TeamCode/matchLogs`.
 
