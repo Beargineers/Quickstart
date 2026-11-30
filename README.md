@@ -41,6 +41,20 @@ You need Android Studio Narwhal 3 Feature Drop or later.
    Applied settings stay on the robot until the next install. To keep them, run `pullConfig` (see below) and commit
    [config.properties](TeamCode/src/main/res/raw/config.properties).
 
+### Without a robot
+
+The opmodes run on the laptop too, on a simulated robot, from a Driver Station in the browser:
+
+```
+./gradlew :TeamCode:simulate
+```
+
+or **simulate** in the **Gradle** tool window, under **TeamCode › Tasks › robot**. Then open
+http://localhost:8080/bear/driverstation: INIT and START **Auto**, and the field view shows it drive its square.
+**Driving** drives with a gamepad plugged into the laptop, or with the keyboard: WASD moves, Q and E turn. The
+[Simulator](https://beargineers.nl/platform/simulator/) page of the manual tells more, like how to make the simulated
+robot move like yours.
+
 ## What's where
 
 | In `TeamCode/src/main`                                   | What                                                    |
@@ -74,6 +88,7 @@ under **TeamCode › Tasks › robot**:
   settings changed on the robot, like what Tune applied. It lists each one that changed.
 - `robotCommand --name="..."` starts a command the running opmode offers; without a name, it lists them.
 - `downloadMatchLogs` downloads FIRST's match logs into `TeamCode/matchLogs`.
+- `simulate` runs the opmodes on this computer, on a simulated robot (see [Without a robot](#without-a-robot)).
 
 Over USB instead of WiFi, add `bear.robot=usb` to [gradle.properties](gradle.properties).
 
