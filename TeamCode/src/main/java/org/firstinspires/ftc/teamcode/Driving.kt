@@ -37,7 +37,6 @@ class Driving : CoroutineOpMode() {
 
             show("Y: the robot faces away from you now. B: field-centric on/off. Back: check wheels")
             show("Driving", if (fieldCentric) "field-centric" else "robot-centric")
-            show("Pose") { localizer.pose }
         }
     }
 }

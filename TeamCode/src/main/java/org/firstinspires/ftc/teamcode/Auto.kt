@@ -32,8 +32,6 @@ class Auto : CoroutineOpMode() {
         val localizer = robot.localizer
         val follower = robot.follower
         localizer.pose = Pose.ZERO
-        // Shows the pose every loop while the robot drives
-        everyTick { show("Pose") { localizer.pose } }
 
         // The route is written for the red alliance. The blue alliance's side of the field is its mirror image, so on
         // blue the robot drives it mirrored: to the right where red goes left.
